@@ -13,9 +13,7 @@ resource "google_compute_health_check" "prefect_server_health_check" {
   unhealthy_threshold = 3
 }
 
-# Instance group:
-# This is a logical group of VM instances that can be managed as a single unit
-# This is how the load balancer communicates with the instances, i.e, "which instances to send traffic to"
+# Instance group
 resource "google_compute_instance_group" "prefect_group" {
   count     = var.enable_load_balancer ? 1 : 0
   name      = "${var.environment}-prefect-group"
